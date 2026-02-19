@@ -1,6 +1,6 @@
 .section {
     padding: 100px 48px;
-    background: #000000;
+    background: transparent;
     position: relative;
     z-index: 1;
 }
@@ -38,15 +38,16 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    max-width: 1200px;
 }
 
 .card {
     background: #0a0a0a;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-xl);
-    padding: 32px;
+    border-radius: var(--radius-2xl);
+    padding: 56px 48px;
     position: relative;
     transition: all var(--transition);
     overflow: hidden;
@@ -75,34 +76,36 @@
 }
 
 .icon {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radius-lg);
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-xl);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
-    margin-bottom: 20px;
+    font-size: 34px;
+    margin-bottom: 28px;
     background: rgba(0, 255, 0, 0.1);
 }
 
 .cardTitle {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 26px;
+    font-weight: 800;
     color: #ffffff;
-    margin-bottom: 10px;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
 }
 
 .cardDesc {
-    font-size: 14px;
+    font-size: 16px;
     color: #ffffff;
-    line-height: 1.7;
+    line-height: 1.8;
     opacity: 0.8;
 }
 
 @media (max-width: 1024px) {
     .grid {
         grid-template-columns: repeat(2, 1fr);
+        max-width: 100%;
     }
 }
 
@@ -117,7 +120,7 @@
     }
 
     .card {
-        padding: 24px;
+        padding: 36px 28px;
     }
 
     .subtitle {

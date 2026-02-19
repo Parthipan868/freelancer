@@ -1,0 +1,323 @@
+.page {
+    background: #000000;
+    min-height: 100vh;
+}
+
+.heroSection {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000000;
+}
+
+.heroBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 140px 48px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 48px 100px;
+}
+
+.label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #00ff00;
+    margin-bottom: 1.5rem;
+}
+
+.heroTitle {
+    font-size: clamp(44px, 7vw, 80px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+}
+
+.green {
+    color: #00ff00;
+}
+
+.heroSub {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.heroSub em {
+    color: #ffffff;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.missionSection {
+    margin-bottom: 100px;
+}
+
+.missionCard {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(0, 255, 0, 0.2);
+    border-radius: var(--radius-2xl);
+    padding: 56px 64px;
+    backdrop-filter: blur(10px);
+}
+
+.sectionLabel {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #00ff00;
+    margin-bottom: 1rem;
+}
+
+.sectionTitle {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin-bottom: 28px;
+}
+
+.missionText {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    max-width: 800px;
+}
+
+.valuesSection {
+    margin-bottom: 100px;
+}
+
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.valueCard {
+    background: rgba(10, 10, 10, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    padding: 36px 28px;
+    transition: all 0.3s ease;
+}
+
+.valueCard:hover {
+    border-color: #00ff00;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 0, 0.08);
+}
+
+.valueIcon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.valueTitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.valueDesc {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.7;
+}
+
+.teamSection {
+    margin-bottom: 100px;
+}
+
+.teamGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.teamGrid > *:nth-child(4) {
+    grid-column: 1;
+}
+
+.teamGrid > *:nth-child(5) {
+    grid-column: 2;
+}
+
+.teamCard {
+    background: rgba(10, 10, 10, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    padding: 40px 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.teamCard:hover {
+    border-color: #00ff00;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 0, 0.08);
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #00ff00;
+    color: #000000;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.memberName {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.memberRole {
+    font-size: 13px;
+    font-family: var(--font-mono);
+    color: #00ff00;
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+}
+
+.memberDesc {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+}
+
+.ctaSection {
+    text-align: center;
+    padding: 80px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ctaTitle {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.ctaSub {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 40px;
+}
+
+.ctaBtns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btnPrimary {
+    padding: 14px 32px;
+    background: #00ff00;
+    color: #000000;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all var(--transition);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.btnGhost {
+    padding: 14px 32px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all var(--transition);
+}
+
+.btnGhost:hover {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.05);
+}
+
+@media (max-width: 1024px) {
+    .valuesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .content {
+        padding: 40px 24px 80px;
+    }
+
+    .heroContent {
+        padding: 120px 24px 60px;
+    }
+
+    .missionCard {
+        padding: 36px 28px;
+    }
+
+    .valuesGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .teamGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .valuesGrid {
+        grid-template-columns: 1fr;
+    }
+}

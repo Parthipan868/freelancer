@@ -1,5 +1,5 @@
 .footer {
-    background: #0a0a0a;
+    background: transparent;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding: 64px 48px 32px;
     position: relative;
@@ -85,7 +85,7 @@
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #ffffff;
+    color: #00ff00;
     margin-bottom: 16px;
 }
 

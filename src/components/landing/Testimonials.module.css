@@ -1,9 +1,10 @@
 .section {
-    padding: 100px 48px;
-    background: #000000;
+    padding: 100px 0;
+    background: transparent;
     text-align: center;
     position: relative;
     z-index: 1;
+    overflow: hidden;
 }
 
 .label {
@@ -21,14 +22,56 @@
     font-weight: 800;
     letter-spacing: -1px;
     color: #ffffff;
+    margin-bottom: 64px;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+.carouselWrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.fadeLeft {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    background: linear-gradient(to right, #000000, transparent);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.fadeRight {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    background: linear-gradient(to left, #000000, transparent);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.track {
+    display: flex;
     gap: 24px;
-    max-width: 1200px;
-    margin: 64px auto 0;
+    width: max-content;
+    animation: scrollLeft 40s linear infinite;
+    padding: 16px 0 24px;
+}
+
+.track.paused {
+    animation-play-state: paused;
+}
+
+@keyframes scrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
 .card {
@@ -37,18 +80,23 @@
     border-radius: var(--radius-xl);
     padding: 28px;
     text-align: left;
-    transition: all var(--transition);
+    width: 320px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
 }
 
 .card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-6px) scale(1.02);
     border-color: #00ff00;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 255, 0, 0.12);
 }
 
 .stars {
     color: #00ff00;
     font-size: 14px;
     margin-bottom: 14px;
+    letter-spacing: 2px;
 }
 
 .quote {
@@ -75,6 +123,7 @@
     color: #000000;
     font-size: 14px;
     font-weight: 700;
+    flex-shrink: 0;
 }
 
 .name {
@@ -91,18 +140,27 @@
     opacity: 0.7;
 }
 
-@media (max-width: 1024px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 @media (max-width: 768px) {
     .section {
-        padding: 60px 24px;
+        padding: 60px 0;
     }
 
-    .grid {
-        grid-template-columns: 1fr;
+    .title {
+        margin-bottom: 40px;
+        padding: 0 24px;
+    }
+
+    .label {
+        padding: 0 24px;
+    }
+
+    .card {
+        width: 260px;
+        padding: 20px;
+    }
+
+    .fadeLeft,
+    .fadeRight {
+        width: 60px;
     }
 }

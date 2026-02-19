@@ -22,18 +22,21 @@ export default function Navbar() {
                 </Link>
 
                 <ul className={styles.links}>
-                    {['Features', 'How it Works', 'Pricing', 'Docs'].map((item) => (
+                    {['Features', 'How it Works', 'Pricing'].map((item) => (
                         <li key={item}>
                             <a href={`#${item.toLowerCase().replace(/\s+/g, '-')}`} className={styles.link}>
                                 {item}
                             </a>
                         </li>
                     ))}
+                    <li>
+                        <Link to="/about" className={styles.link}>About Us</Link>
+                    </li>
                 </ul>
 
                 <div className={styles.actions}>
-                    <button className={styles.ghostBtn}>Sign In</button>
-                    <Link to="/generate" className={styles.gradientBtn}>
+                    <Link to="/login" className={styles.ghostBtn}>Sign In</Link>
+                    <Link to="/signup" className={styles.gradientBtn}>
                         Get Started Free
                     </Link>
                 </div>
@@ -49,7 +52,7 @@ export default function Navbar() {
 
             {menuOpen && (
                 <div className={styles.mobileMenu}>
-                    {['Features', 'How it Works', 'Pricing', 'Docs'].map((item) => (
+                    {['Features', 'How it Works', 'Pricing'].map((item) => (
                         <a
                             key={item}
                             href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
@@ -59,9 +62,12 @@ export default function Navbar() {
                             {item}
                         </a>
                     ))}
+                    <Link to="/about" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>
+                        About Us
+                    </Link>
                     <div className={styles.mobileActions}>
-                        <button className={styles.ghostBtn}>Sign In</button>
-                        <Link to="/generate" className={styles.gradientBtn}>
+                        <Link to="/login" className={styles.ghostBtn}>Sign In</Link>
+                        <Link to="/signup" className={styles.gradientBtn}>
                             Get Started Free
                         </Link>
                     </div>

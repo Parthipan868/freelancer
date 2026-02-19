@@ -1,6 +1,6 @@
 .section {
     padding: 100px 48px;
-    background: #000000;
+    background: transparent;
     position: relative;
     z-index: 1;
 }

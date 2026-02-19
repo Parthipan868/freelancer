@@ -4,8 +4,8 @@ import styles from './Pricing.module.css';
 const plans = [
     {
         name: 'FREE',
-        price: '$0',
-        period: '/month',
+        monthlyPrice: 0,
+        annualPrice: 0,
         features: [
             { text: '5 ideas per week', check: true },
             { text: 'All 8 domains', check: true },
@@ -19,8 +19,8 @@ const plans = [
     },
     {
         name: 'PRO',
-        price: '$9',
-        period: '/month',
+        monthlyPrice: 9,
+        annualPrice: 7,
         features: [
             { text: 'Unlimited ideas', check: true },
             { text: 'All 8 domains', check: true },
@@ -34,8 +34,8 @@ const plans = [
     },
     {
         name: 'INSTITUTION',
-        price: '$49',
-        period: '/month',
+        monthlyPrice: 49,
+        annualPrice: 39,
         features: [
             { text: 'Unlimited ideas', check: true },
             { text: 'All 8 domains', check: true },
@@ -47,6 +47,12 @@ const plans = [
         cta: 'Contact Us',
         featured: false,
     },
+];
+
+const businessPoints = [
+    { icon: '🆓', text: 'Freemium (5 ideas/week free)' },
+    { icon: '💎', text: 'Premium detailed blueprints' },
+    { icon: '🏫', text: 'Educational institution licensing' },
 ];
 
 export default function Pricing() {
@@ -75,9 +81,16 @@ export default function Pricing() {
                         {plan.featured && <div className={styles.badge}>MOST POPULAR</div>}
                         <p className={styles.planName}>{plan.name}</p>
                         <div className={styles.priceRow}>
-                            <span className={styles.price}>{plan.price}</span>
-                            <span className={styles.period}>{plan.period}</span>
+                            <span className={styles.price}>
+                                {annual ? plan.annualPrice : plan.monthlyPrice}
+                            </span>
+                            <span className={styles.period}>/mo</span>
                         </div>
+                        {annual && plan.annualPrice > 0 && (
+                            <p className={styles.billedAnnually}>
+                                Billed annually (${plan.annualPrice * 12}/yr)
+                            </p>
+                        )}
                         <ul className={styles.features}>
                             {plan.features.map((f) => (
                                 <li key={f.text} className={styles.feature}>
@@ -91,6 +104,18 @@ export default function Pricing() {
                         </button>
                     </div>
                 ))}
+            </div>
+
+            <div className={styles.businessPotential}>
+                <p className={styles.businessLabel}>// BUSINESS POTENTIAL</p>
+                <div className={styles.businessGrid}>
+                    {businessPoints.map((b) => (
+                        <div key={b.text} className={styles.businessCard}>
+                            <span className={styles.businessIcon}>{b.icon}</span>
+                            <span className={styles.businessText}>{b.text}</span>
+                        </div>
+                    ))}
+                </div>
             </div>
         </section>
     );
