@@ -22,13 +22,9 @@ export default function Navbar() {
                 </Link>
 
                 <ul className={styles.links}>
-                    {['Features', 'How it Works', 'Pricing'].map((item) => (
-                        <li key={item}>
-                            <a href={`#${item.toLowerCase().replace(/\s+/g, '-')}`} className={styles.link}>
-                                {item}
-                            </a>
-                        </li>
-                    ))}
+                    <li>
+                        <Link to="/ideavault" className={styles.link}>IdeaVault</Link>
+                    </li>
                     <li>
                         <Link to="/about" className={styles.link}>About Us</Link>
                     </li>
@@ -52,16 +48,9 @@ export default function Navbar() {
 
             {menuOpen && (
                 <div className={styles.mobileMenu}>
-                    {['Features', 'How it Works', 'Pricing'].map((item) => (
-                        <a
-                            key={item}
-                            href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
-                            className={styles.mobileLink}
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            {item}
-                        </a>
-                    ))}
+                    <Link to="/ideavault" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>
+                        IdeaVault
+                    </Link>
                     <Link to="/about" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>
                         About Us
                     </Link>

@@ -9,6 +9,8 @@ import IdeaDetail from './pages/IdeaDetail';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import About from './pages/About';
+import RoadmapCreate from './pages/RoadmapCreate';
+import IdeaVault from './pages/IdeaVault';
 import './styles/globals.css';
 
 function MainLayout({ children }) {
@@ -43,6 +45,8 @@ function App() {
         <Route path="/saved" element={<MainLayout><Saved /></MainLayout>} />
         <Route path="/idea/:id" element={<MainLayout><IdeaDetail /></MainLayout>} />
         <Route path="/about" element={<MainLayout><About /></MainLayout>} />
+        <Route path="/ideavault" element={<MainLayout><IdeaVault /></MainLayout>} />
+        <Route path="/roadmap/create" element={<MainLayout><RoadmapCreate /></MainLayout>} />
       </Routes>
     </Router>
   );
