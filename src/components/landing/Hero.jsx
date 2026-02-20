@@ -25,7 +25,7 @@ export default function Hero() {
                 </p>
 
                 <div className={styles.ctas}>
-                    <Link to="/generate" className={styles.btnPrimary}>
+                    <Link to="/ideagen" className={styles.btnPrimary}>
                         Generate Your First Idea →
                     </Link>
                     <a href="#how-it-works" className={styles.btnGhost}>

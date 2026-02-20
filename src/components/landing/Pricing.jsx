@@ -49,11 +49,6 @@ const plans = [
     },
 ];
 
-const businessPoints = [
-    { icon: '🆓', text: 'Freemium (5 ideas/week free)' },
-    { icon: '💎', text: 'Premium detailed blueprints' },
-    { icon: '🏫', text: 'Educational institution licensing' },
-];
 
 export default function Pricing() {
     const [annual, setAnnual] = useState(true);
@@ -106,17 +101,6 @@ export default function Pricing() {
                 ))}
             </div>
 
-            <div className={styles.businessPotential}>
-                <p className={styles.businessLabel}>// BUSINESS POTENTIAL</p>
-                <div className={styles.businessGrid}>
-                    {businessPoints.map((b) => (
-                        <div key={b.text} className={styles.businessCard}>
-                            <span className={styles.businessIcon}>{b.icon}</span>
-                            <span className={styles.businessText}>{b.text}</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
         </section>
     );
 }

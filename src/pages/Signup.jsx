@@ -1,15 +1,40 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import LetterGlitch from '../components/ui/LetterGlitch';
 import styles from './Auth.module.css';
+import { useAuth } from '../context/AuthContext';
 
 export default function Signup() {
+    const { register, loginWithGoogle } = useAuth();
+    const navigate = useNavigate();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setError('');
+        setIsLoading(true);
+        try {
+            await register(email, password, name);
+            navigate('/');
+        } catch (err) {
+            setError(err.message || 'Failed to create an account');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const handleGoogleSignup = async () => {
+        try {
+            await loginWithGoogle();
+            navigate('/');
+        } catch (err) {
+            setError('Failed to sign up with Google');
+            console.error(err);
+        }
     };
 
     return (
@@ -72,10 +97,23 @@ export default function Signup() {
                             />
                         </div>
 
-                        <button type="submit" className={styles.submitBtn}>
-                            Create Account
+                        {error && <p className="text-red-500 text-xs mb-4">{error}</p>}
+
+                        <button type="submit" className={styles.submitBtn} disabled={isLoading}>
+                            {isLoading ? 'Creating Account...' : 'Create Account'}
                         </button>
                     </form>
+
+                    <div className={styles.divider}>
+                        <span className={styles.dividerLine} />
+                        <span className={styles.dividerText}>or</span>
+                        <span className={styles.dividerLine} />
+                    </div>
+
+                    <button className={styles.oauthBtn} onClick={handleGoogleSignup}>
+                        <span className={styles.oauthIcon}>G</span>
+                        Continue with Google
+                    </button>
 
                     <p className={styles.terms}>
                         By signing up, you agree to our{' '}

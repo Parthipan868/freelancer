@@ -2,15 +2,38 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import LetterGlitch from '../components/ui/LetterGlitch';
 import styles from './Auth.module.css';
+import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
+    const { login, loginWithGoogle } = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        navigate('/');
+        setError('');
+        setIsLoading(true);
+        try {
+            await login(email, password);
+            navigate('/');
+        } catch (err) {
+            setError(err.message || 'Failed to sign in');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const handleGoogleLogin = async () => {
+        try {
+            await loginWithGoogle();
+            navigate('/');
+        } catch (err) {
+            setError('Failed to sign in with Google');
+            console.error(err);
+        }
     };
 
     return (
@@ -61,12 +84,14 @@ export default function Login() {
                             />
                         </div>
 
+                        {error && <p className="text-red-500 text-xs mb-4">{error}</p>}
+
                         <div className={styles.forgotRow}>
                             <a href="#" className={styles.forgotLink}>Forgot password?</a>
                         </div>
 
-                        <button type="submit" className={styles.submitBtn}>
-                            Sign In
+                        <button type="submit" className={styles.submitBtn} disabled={isLoading}>
+                            {isLoading ? 'Signing In...' : 'Sign In'}
                         </button>
                     </form>
 
@@ -76,7 +101,7 @@ export default function Login() {
                         <span className={styles.dividerLine} />
                     </div>
 
-                    <button className={styles.oauthBtn}>
+                    <button className={styles.oauthBtn} onClick={handleGoogleLogin}>
                         <span className={styles.oauthIcon}>G</span>
                         Continue with Google
                     </button>

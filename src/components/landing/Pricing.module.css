@@ -195,67 +195,13 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .grid > *:last-child {
+    .grid>*:last-child {
         grid-column: span 2;
         max-width: 320px;
         margin: 0 auto;
     }
 }
 
-.businessPotential {
-    margin-top: 80px;
-    text-align: center;
-}
-
-.businessLabel {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: #00ff00;
-    margin-bottom: 32px;
-}
-
-.businessGrid {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    flex-wrap: wrap;
-    max-width: 960px;
-    margin: 0 auto;
-}
-
-.businessCard {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: #0a0a0a;
-    border: 1px solid rgba(0, 255, 0, 0.2);
-    border-radius: var(--radius-xl);
-    padding: 20px 28px;
-    flex: 1;
-    min-width: 220px;
-    transition: all var(--transition);
-}
-
-.businessCard:hover {
-    border-color: #00ff00;
-    transform: translateY(-2px);
-    box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
-}
-
-.businessIcon {
-    font-size: 24px;
-    flex-shrink: 0;
-}
-
-.businessText {
-    font-size: 15px;
-    font-weight: 600;
-    color: #ffffff;
-    text-align: left;
-}
 
 @media (max-width: 768px) {
     .section {
@@ -271,18 +217,9 @@
         max-width: 360px;
     }
 
-    .grid > *:last-child {
+    .grid>*:last-child {
         grid-column: span 1;
         max-width: none;
     }
 
-    .businessGrid {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .businessCard {
-        width: 100%;
-        max-width: 360px;
-    }
 }

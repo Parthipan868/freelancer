@@ -1,0 +1,19 @@
+.scanningBar {
+  height: 3px;
+  background: var(--bg-surface);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.scanningProgress {
+  height: 100%;
+  width: 40%;
+  background: var(--gradient);
+  border-radius: 100px;
+  animation: scanning 2s ease infinite;
+}
+
+@keyframes scanning {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}

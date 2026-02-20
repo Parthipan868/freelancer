@@ -15,10 +15,10 @@ export function WeekTimeline({ weeks }) {
                 opacity: 0.3
             }} />
 
-            {/* Weeks */}
+            {/* Phases */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                {weeks.map((week, index) => (
-                    <div key={week.week} style={{ position: 'relative', paddingLeft: '3rem' }}>
+                {weeks.map((item, index) => (
+                    <div key={item.phase || index} style={{ position: 'relative', paddingLeft: '3rem' }}>
                         {/* Timeline dot */}
                         <div
                             style={{
@@ -44,7 +44,7 @@ export function WeekTimeline({ weeks }) {
                             )}
                         </div>
 
-                        {/* Week content */}
+                        {/* Phase content */}
                         <div style={{
                             backgroundColor: 'var(--bg-card)',
                             border: '1px solid var(--border)',
@@ -54,20 +54,20 @@ export function WeekTimeline({ weeks }) {
                         }}>
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                                 <span style={{ fontSize: '0.7rem', fontWeight: '500', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                                    Week {week.week}
+                                    Phase {item.phase || (index + 1)}
                                 </span>
                                 <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                                    {week.tasks.length} tasks
+                                    {item.tasks.length} tasks
                                 </span>
                             </div>
 
                             <h4 style={{ fontWeight: '600', color: 'white', marginBottom: '0.75rem' }}>
-                                {week.milestone}
+                                {item.milestone}
                             </h4>
 
                             {/* Tasks */}
                             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem 0', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                {week.tasks.map((task, taskIndex) => (
+                                {item.tasks.map((task, taskIndex) => (
                                     <li
                                         key={taskIndex}
                                         style={{ display: 'flex', alignItems: 'start', gap: '0.5rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}
@@ -84,7 +84,7 @@ export function WeekTimeline({ weeks }) {
                                     Deliverable:
                                 </span>
                                 <p style={{ fontSize: '0.85rem', color: 'var(--text-primary)', marginTop: '0.25rem' }}>
-                                    {week.deliverable}
+                                    {item.deliverable}
                                 </p>
                             </div>
                         </div>

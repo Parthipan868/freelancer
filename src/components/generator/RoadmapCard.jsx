@@ -43,7 +43,7 @@ export function RoadmapCard({ roadmap }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem' }}>
                 {[
                     { icon: <Clock size={20} color="var(--accent)" />, value: `${roadmap.estimated_total_hours}h`, label: 'Total Hours' },
-                    { icon: <Trophy size={20} color="var(--accent)" />, value: roadmap.roadmap.length, label: 'Weeks' },
+                    { icon: <Trophy size={20} color="var(--accent)" />, value: roadmap.roadmap.length, label: 'Phases' },
                     { icon: <Sparkles size={20} color="var(--accent)" />, value: roadmap.core_features.length, label: 'Features' },
                     { icon: <AlertTriangle size={20} color="#fb923c" />, value: roadmap.technical_risks.length, label: 'Risks', risk: true },
                 ].map((stat, i) => (

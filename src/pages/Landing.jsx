@@ -4,7 +4,7 @@ import StatsRow from '../components/landing/StatsRow';
 import FeaturesGrid from '../components/landing/FeaturesGrid';
 import HowItWorks from '../components/landing/HowItWorks';
 import Testimonials from '../components/landing/Testimonials';
-import Pricing from '../components/landing/Pricing';
+import BusinessModel from '../components/landing/BusinessModel';
 import FAQ from '../components/landing/FAQ';
 import CTABanner from '../components/landing/CTABanner';
 import PageWrapper from '../components/layout/PageWrapper';
@@ -18,7 +18,7 @@ export default function Landing() {
             <FeaturesGrid />
             <HowItWorks />
             <Testimonials />
-            <Pricing />
+            <BusinessModel />
             <FAQ />
             <CTABanner />
         </PageWrapper>

@@ -1,16 +1,46 @@
-# React + Vite
+# IdeaForge 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+IdeaForge is a premium AI-powered project generator that uses RAG (Retrieval-Augmented Generation) and community insights to help developers build unique, market-ready projects.
 
-Currently, two official plugins are available:
+## 🚀 Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **AI Idea Generation:** Powered by Gemini, grounded in real community problems.
+- **Dynamic Roadmaps:** Get a week-by-week breakdown for every project.
+- **Tech Stack Focus:** Customize your stack (React, Node, Python, etc.).
+- **Idea Vault:** Browse community-sourced and AI-generated ideas.
+- **Business Model (Freemium):**
+  - **Free:** 5 AI generations per week.
+  - **Pro:** Unlimited generations + Premium blueprints.
 
-## React Compiler
+## 🗄️ Database Schema (Firestore)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+IdeaForge uses Firebase for scalable, real-time data persistence.
 
-## Expanding the ESLint configuration
+### Users Collection
+`users/{uid}`
+- `uid`: Unique identifier from Auth.
+- `email`: User's authenticated email.
+- `isPremium`: Boolean flag for account tier.
+- `generation_count`: Number of ideas generated this week (resets every 7 days).
+- `last_reset_date`: Timestamp of the last quota reset.
+- `created_at`: Account creation timestamp.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Ideas Collection
+`ideas/{ideaId}`
+- `uid`: Owner's user ID.
+- `content`: Full JSON structure of the generated idea (Title, Stack, Vision).
+- `created_at`: Generation timestamp.
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React + Vite
+- **Styling:** Vanilla CSS (Glassmorphism design)
+- **Database/Auth:** Firebase (Firestore + Auth)
+- **AI:** Google Gemini API (with local vault RAG fallback)
+
+## 📦 Getting Started
+
+1. Clone the repository.
+2. Install dependencies: `npm install`.
+3. Set up your `.env` file with Firebase and AI keys.
+4. Run locally: `npm run dev`.
